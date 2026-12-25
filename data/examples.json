@@ -1,0 +1,107 @@
+{
+  "note": "Made-up listings that show how the model behaves. They are not real cars for sale.",
+  "examples": [
+    {
+      "id": "hybrid-sedan",
+      "label": "3-year-old hybrid sedan",
+      "input": {
+        "segment": "hybrid",
+        "condition": "good",
+        "newPrice": 32000,
+        "price": 23900,
+        "age": 3,
+        "mileage": 41000,
+        "annualMiles": 12000,
+        "powertrain": "hybrid",
+        "mpg": 48,
+        "twinMpg": 32,
+        "hybridPremium": 1800,
+        "fuelPrice": 3.25,
+        "downPayment": 4000,
+        "apr": 7.2,
+        "termMonths": 60,
+        "taxPct": 4.15,
+        "fees": 650,
+        "insuranceYear": 1500,
+        "registrationYear": 120
+      }
+    },
+    {
+      "id": "high-mile-suv",
+      "label": "High-mile family SUV",
+      "input": {
+        "segment": "suv",
+        "condition": "fair",
+        "newPrice": 52000,
+        "price": 26500,
+        "age": 6,
+        "mileage": 112000,
+        "annualMiles": 14000,
+        "powertrain": "gas",
+        "mpg": 20,
+        "twinMpg": 20,
+        "hybridPremium": 0,
+        "fuelPrice": 3.25,
+        "downPayment": 2000,
+        "apr": 11.9,
+        "termMonths": 72,
+        "taxPct": 6,
+        "fees": 1400,
+        "insuranceYear": 1900,
+        "registrationYear": 180
+      }
+    },
+    {
+      "id": "cheap-commuter",
+      "label": "Cash commuter compact",
+      "input": {
+        "segment": "compact",
+        "condition": "good",
+        "newPrice": 23500,
+        "price": 9200,
+        "age": 8,
+        "mileage": 89000,
+        "annualMiles": 10000,
+        "powertrain": "gas",
+        "mpg": 33,
+        "twinMpg": 33,
+        "hybridPremium": 0,
+        "fuelPrice": 3.25,
+        "downPayment": 9900,
+        "apr": 0,
+        "termMonths": 36,
+        "taxPct": 4.15,
+        "fees": 300,
+        "insuranceYear": 1150,
+        "registrationYear": 90
+      }
+    },
+    {
+      "id": "used-ev",
+      "label": "Off-lease electric car",
+      "input": {
+        "segment": "ev",
+        "condition": "excellent",
+        "newPrice": 46000,
+        "price": 24500,
+        "age": 3,
+        "mileage": 30000,
+        "annualMiles": 13000,
+        "powertrain": "ev",
+        "kwhPer100": 28,
+        "kwhPrice": 0.16,
+        "mpg": 100,
+        "twinMpg": 30,
+        "hybridPremium": 0,
+        "fuelPrice": 3.25,
+        "downPayment": 5000,
+        "apr": 6.4,
+        "termMonths": 60,
+        "taxPct": 5,
+        "fees": 700,
+        "insuranceYear": 1950,
+        "registrationYear": 210
+      }
+    }
+  ]
+}
