@@ -1,0 +1,21 @@
+{
+  "name": "car-deal-xray",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Used-car true cost and deal checker: turn price, mileage, MPG or hybrid specs, and loan terms into a 5-year ownership cost, depreciation curve, and fair-offer range.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/car-deal-xray/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/car-deal-xray.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Car Deal X-Ray",
+  "short_name": "Deal X-Ray",
+  "description": "Used-car true cost and deal checker: turn price, mileage, MPG or hybrid specs, and loan terms into a 5-year ownership cost, depreciation curve, and fair-offer range. Made by Farbod Yekta.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e9ebe6",
+  "theme_color": "#17324d",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

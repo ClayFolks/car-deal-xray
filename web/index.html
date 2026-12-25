@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car Deal X-Ray: used-car true cost and deal checker</title>
+<meta name="description" content="Check a used-car deal: fair-offer range, 5-year ownership cost, depreciation and loan risk.">
+<meta name="theme-color" content="#17324d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Car Deal X-Ray</h1>
+  <label class="example">Example listing
+    <select id="example"></select>
+  </label>
+</header>
+<main>
+  <form id="form" class="inputs" autocomplete="off">
+    <fieldset><legend>The car</legend><div class="grid" data-group="car"></div></fieldset>
+    <fieldset><legend>Fuel and driving</legend><div class="grid" data-group="fuel"></div></fieldset>
+    <fieldset><legend>Loan and fees</legend><div class="grid" data-group="loan"></div></fieldset>
+    <fieldset><legend>Yearly bills</legend><div class="grid" data-group="bills"></div></fieldset>
+  </form>
+
+  <article class="sticker" id="report" aria-label="Deal report">
+    <div class="sticker-head">
+      <div><h2 id="carName"></h2><p id="carMeta"></p></div>
+      <p id="verdict" class="verdict" role="status"></p>
+    </div>
+
+    <section class="block">
+      <h3>What to offer</h3>
+      <div id="offerBar" class="offer-bar"></div>
+      <dl id="offers" class="offers"></dl>
+    </section>
+
+    <section class="block total">
+      <div>
+        <h3>True 5-year cost</h3>
+        <p class="big" id="total"></p>
+        <p id="totalSub"></p>
+      </div>
+      <table id="costs"><caption class="sr">Cost breakdown over five years</caption><tbody></tbody></table>
+    </section>
+
+    <section class="block">
+      <h3>What it is worth and what you owe</h3>
+      <div id="chart" class="chart"></div>
+      <p id="chartNote"></p>
+    </section>
+
+    <section class="block" id="hybridBlock">
+      <h3>Fuel savings</h3>
+      <p id="hybridText"></p>
+    </section>
+
+    <section class="block">
+      <h3>Check before you sign</h3>
+      <ul id="flags" class="flags"></ul>
+    </section>
+
+    <section class="block budget">
+      <h3>Work backwards from a budget</h3>
+      <label>All-in monthly budget ($)
+        <input id="budget" type="number" inputmode="decimal" min="50" step="25" value="650">
+      </label>
+      <p id="budgetOut" role="status"></p>
+    </section>
+
+    <div class="actions">
+      <button id="save" type="button" class="primary">Save to compare</button>
+      <button id="copy" type="button">Copy summary</button>
+      <button id="export" type="button">Export JSON</button>
+      <button id="importBtn" type="button">Import JSON</button>
+      <input id="import" type="file" accept="application/json,.json" hidden>
+      <span id="note" role="status"></span>
+    </div>
+  </article>
+</main>
+
+<a class="peek" href="#report"><span id="peekVerdict"></span><strong id="peekTotal"></strong></a>
+
+<section class="garage" id="garage" hidden>
+  <h2>Saved deals</h2>
+  <div class="scroll"><table id="garageTable"></table></div>
+</section>
+
+<footer>
+  <p>Values come from an editable depreciation model, not live listings. Compare with local prices before you negotiate.</p>
+  <p>Copyright (c) 2026 ClayFolks. MIT License.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

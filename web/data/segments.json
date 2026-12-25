@@ -1,0 +1,168 @@
+{
+  "note": "Planning assumptions, not market quotes. Retention is the share of original price a vehicle keeps at each age (index 0 = new, index 1 = one year old) at average mileage. Edit these numbers to match your local market.",
+  "averageMilesPerYear": 12000,
+  "segments": {
+    "compact": {
+      "label": "Compact car",
+      "retention": [
+        1,
+        0.84,
+        0.76,
+        0.69,
+        0.62,
+        0.55,
+        0.49,
+        0.43,
+        0.38,
+        0.33,
+        0.29
+      ],
+      "maintenanceBase": 520,
+      "perMile": 0.045
+    },
+    "midsize": {
+      "label": "Midsize sedan",
+      "retention": [
+        1,
+        0.82,
+        0.74,
+        0.67,
+        0.6,
+        0.53,
+        0.47,
+        0.41,
+        0.36,
+        0.32,
+        0.28
+      ],
+      "maintenanceBase": 560,
+      "perMile": 0.055
+    },
+    "hybrid": {
+      "label": "Hybrid car",
+      "retention": [
+        1,
+        0.86,
+        0.79,
+        0.72,
+        0.65,
+        0.58,
+        0.52,
+        0.46,
+        0.4,
+        0.35,
+        0.31
+      ],
+      "maintenanceBase": 480,
+      "perMile": 0.045
+    },
+    "crossover": {
+      "label": "Compact SUV",
+      "retention": [
+        1,
+        0.85,
+        0.77,
+        0.7,
+        0.63,
+        0.56,
+        0.5,
+        0.44,
+        0.39,
+        0.34,
+        0.3
+      ],
+      "maintenanceBase": 580,
+      "perMile": 0.06
+    },
+    "suv": {
+      "label": "Large SUV",
+      "retention": [
+        1,
+        0.81,
+        0.72,
+        0.64,
+        0.57,
+        0.5,
+        0.44,
+        0.38,
+        0.33,
+        0.29,
+        0.25
+      ],
+      "maintenanceBase": 760,
+      "perMile": 0.095
+    },
+    "truck": {
+      "label": "Pickup truck",
+      "retention": [
+        1,
+        0.87,
+        0.8,
+        0.73,
+        0.66,
+        0.6,
+        0.54,
+        0.48,
+        0.43,
+        0.38,
+        0.34
+      ],
+      "maintenanceBase": 720,
+      "perMile": 0.085
+    },
+    "luxury": {
+      "label": "Luxury car",
+      "retention": [
+        1,
+        0.78,
+        0.67,
+        0.58,
+        0.5,
+        0.43,
+        0.37,
+        0.31,
+        0.27,
+        0.23,
+        0.2
+      ],
+      "maintenanceBase": 1050,
+      "perMile": 0.12
+    },
+    "ev": {
+      "label": "Electric car",
+      "retention": [
+        1,
+        0.74,
+        0.63,
+        0.54,
+        0.47,
+        0.4,
+        0.35,
+        0.3,
+        0.26,
+        0.22,
+        0.19
+      ],
+      "maintenanceBase": 380,
+      "perMile": 0.03
+    }
+  },
+  "conditions": {
+    "excellent": {
+      "label": "Excellent",
+      "factor": 1.05
+    },
+    "good": {
+      "label": "Good",
+      "factor": 1
+    },
+    "fair": {
+      "label": "Fair",
+      "factor": 0.92
+    },
+    "rough": {
+      "label": "Rough",
+      "factor": 0.8
+    }
+  }
+}
