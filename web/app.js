@@ -19,6 +19,30 @@ const FIELDS = {
 const COSTS = [["depreciation", "Depreciation"], ["energy", "Fuel or charging"], ["insurance", "Insurance"], ["maintenance", "Maintenance and repairs"], ["interest", "Loan interest"], ["taxAndFees", "Sales tax and fees"], ["registration", "Registration"]];
 const VERDICT = { suspicious: "Too cheap: verify", good: "Good price", fair: "Fair price", high: "Negotiate down", walk: "Walk away" };
 
+// ---------- ClayFolks Pro gate ----------
+let pro = null;
+function isPro() { return Boolean(pro && pro.isUnlocked()); }
+function needPro(name) { return pro ? pro.requirePro(name) : false; }
+function applyProGating() {
+  const G = window.ClayFolksGate;
+  if (!G) return;
+  const locked = !isPro();
+  const blocks = [
+    [$("chart") && $("chart").closest("section"), "Depreciation & Loan Balance Chart", "See what the car is worth and what you owe, year by year, with Pro."],
+    [$("flags") && $("flags").closest("section"), "Check Before You Sign", "Get the deal's warning flags: negative equity, long loans, high mileage and more, with Pro."],
+    [document.querySelector("section.budget"), "Budget Back-Calculator", "Work backwards from an all-in monthly budget to the highest price you can afford, with Pro."],
+    [$("hybridBlock"), "Fuel Savings Analysis", "Compare hybrid or EV fuel costs with a gas version and see the payback period, with Pro."],
+  ];
+  for (const [host, title, text] of blocks) {
+    if (!host) continue;
+    if (locked) G.overlay(host, title, text); else G.removeOverlay(host);
+  }
+  for (const id of ["save", "copy", "export", "importBtn"]) G.markTab($(id), locked);
+  const garage = $("garage");
+  if (locked && saved.length) { garage.hidden = false; G.overlay(garage, "Saved Deals Comparison", "Compare up to six saved deals side by side with Pro."); }
+  else { G.removeOverlay(garage); garage.hidden = !saved.length; }
+}
+
 let data, examples, last, saved = Array.isArray(store.read().saved) ? store.read().saved : [];
 
 function buildForm() {
@@ -83,6 +107,7 @@ function render() {
   $("flags").replaceChildren(...r.flags.map((f) => el("li", { className: f.level }, el("div", {}, el("strong", { textContent: f.title }), f.detail))));
   renderBudget(raw);
   store.write({ input: i, saved, budget: $("budget").value });
+  applyProGating();
 }
 
 function renderOffer(r) {
@@ -152,23 +177,31 @@ async function start() {
     document.querySelector("main").replaceChildren(el("p", { textContent: "The app data did not load. Open this page from a web server (npm start) and reload." }));
     return;
   }
+  if (window.ClayFolksPro && window.ClayFolksProConfig) {
+    const cfg = window.ClayFolksProConfig;
+    pro = window.ClayFolksPro.init({
+      app: cfg.slug, buyBundleUrl: cfg.buyBundleUrl, buyAllUrl: cfg.buyAllUrl,
+      mount: "header.top", freeLabel: "Free Mode",
+      onChange: () => { if (last) render(); renderGarage(); applyProGating(); },
+    });
+  }
   buildForm();
   $("example").append(el("option", { value: "", textContent: "My own numbers" }), ...examples.examples.map((e) => el("option", { value: e.id, textContent: e.label })));
   $("example").onchange = (e) => { const hit = examples.examples.find((x) => x.id === e.target.value); if (hit) fill(hit.input); };
   $("form").addEventListener("input", () => { $("example").value = ""; render(); });
   $("form").addEventListener("submit", (e) => e.preventDefault());
   $("budget").addEventListener("input", render);
-  $("save").onclick = () => { if (saved.length >= 6) return note("You can compare six deals. Remove one first."); saved.push(last.input); renderGarage(); render(); note("Saved below."); };
-  $("copy").onclick = async () => {
+  $("save").onclick = () => { if (!isPro()) { needPro("Save to compare"); return; } if (saved.length >= 6) return note("You can compare six deals. Remove one first."); saved.push(last.input); renderGarage(); render(); note("Saved below."); };
+  $("copy").onclick = async () => { if (!isPro()) { needPro("Copy summary"); return; }
     const r = last;
     const text = "Asking " + usd(r.input.price) + "; model value " + usd(r.fair) + " (" + VERDICT[r.verdict].toLowerCase() + ")\nOffer: open " + usd(r.offer.opening) + ", aim " + usd(r.offer.target) + ", most " + usd(r.offer.ceiling) + "\n5-year cost " + usd(r.total) + ", " + usd(r.perMonth) + "/month all-in\nLoan payment " + usd(r.loan.payment);
     try { await navigator.clipboard.writeText(text); note("Summary copied."); } catch { note("Your browser blocked copying."); }
   };
-  $("export").onclick = () => {
+  $("export").onclick = () => { if (!isPro()) { needPro("Export JSON"); return; }
     const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify({ app: KEY, input: last.input, saved }, null, 2)], { type: "application/json" })), download: "car-deal.json" });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
-  $("importBtn").onclick = () => $("import").click();
+  $("importBtn").onclick = () => { if (!isPro()) { needPro("Import JSON"); return; } $("import").click(); };
   $("import").onchange = async (e) => {
     try {
       const j = JSON.parse(await e.target.files[0].text());
